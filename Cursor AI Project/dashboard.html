@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ruang Belajar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Ruang Belajar</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="materi.html" class="nav-link">Materi</a>
+                <a href="latihan.html" class="nav-link">Latihan Soal</a>
+                <a href="quiz.html" class="nav-link">Quiz</a>
+                <a href="video.html" class="nav-link">Video</a>
+                <a href="absensi.html" class="nav-link">Absensi</a>
+                <a href="tugas.html" class="nav-link">Tugas</a>
+                <a href="nilai.html" class="nav-link">Nilai</a>
+            </div>
+            <div class="nav-user">
+                <span id="userName">Pengguna</span>
+                <button class="btn-logout" onclick="logout()">Keluar</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="dashboard-container">
+        <div class="welcome-section">
+            <h1>Selamat Datang, <span id="dashboardUserName">Pengguna</span>!</h1>
+            <p>Mari lanjutkan pembelajaranmu hari ini</p>
+        </div>
+        
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-info">
+                    <h3>12</h3>
+                    <p>Materi Tersedia</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <h3>8</h3>
+                    <p>Materi Selesai</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+                <div class="stat-info">
+                    <h3>5</h3>
+                    <p>Tugas Menunggu</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-info">
+                    <h3>85%</h3>
+                    <p>Progress Belajar</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="courses-section">
+            <h2>Kursus Populer</h2>
+            <div class="courses-grid">
+                <div class="course-card" onclick="goToMateri('matematika')">
+                    <div class="course-image math">📐</div>
+                    <div class="course-content">
+                        <h3>Matematika</h3>
+                        <p>Aljabar, Geometri, Kalkulus</p>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <span>75% Selesai</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card" onclick="goToMateri('fisika')">
+                    <div class="course-image physics">⚛️</div>
+                    <div class="course-content">
+                        <h3>Fisika</h3>
+                        <p>Mekanika, Termodinamika, Optik</p>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                            <span>60% Selesai</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card" onclick="goToMateri('kimia')">
+                    <div class="course-image chemistry">🧪</div>
+                    <div class="course-content">
+                        <h3>Kimia</h3>
+                        <p>Stoikiometri, Reaksi Kimia, Organik</p>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                            <span>45% Selesai</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card" onclick="goToMateri('biologi')">
+                    <div class="course-image biology">🔬</div>
+                    <div class="course-content">
+                        <h3>Biologi</h3>
+                        <p>Sel, Genetika, Ekologi</p>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                            <span>30% Selesai</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card" onclick="goToMateri('bahasa-indonesia')">
+                    <div class="course-image indo">📖</div>
+                    <div class="course-content">
+                        <h3>Bahasa Indonesia</h3>
+                        <p>Sastra, Puisi, Drama</p>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 55%"></div>
+                            </div>
+                            <span>55% Selesai</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card" onclick="goToMateri('bahasa-inggris')">
+                    <div class="course-image english">🌐</div>
+                    <div class="course-content">
+                        <h3>Bahasa Inggris</h3>
+                        <p>Grammar, Reading, Speaking</p>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <span>65% Selesai</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card" onclick="goToMateri('sejarah')">
+                    <div class="course-image history">🏛️</div>
+                    <div class="course-content">
+                        <h3>Sejarah</h3>
+                        <p>Sejarah Indonesia, Dunia</p>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <span>40% Selesai</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card" onclick="goToMateri('geografi')">
+                    <div class="course-image geography">🌍</div>
+                    <div class="course-content">
+                        <h3>Geografi</h3>
+                        <p>Fisik, Sosial, Ekonomi</p>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 50%"></div>
+                            </div>
+                            <span>50% Selesai</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card" onclick="goToMateri('ekonomi')">
+                    <div class="course-image economy">💰</div>
+                    <div class="course-content">
+                        <h3>Ekonomi</h3>
+                        <p>Mikro, Makro, Akuntansi</p>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 35%"></div>
+                            </div>
+                            <span>35% Selesai</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card" onclick="goToMateri('sosiologi')">
+                    <div class="course-image sociology">👥</div>
+                    <div class="course-content">
+                        <h3>Sosiologi</h3>
+                        <p>Masyarakat, Interaksi Sosial</p>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 42%"></div>
+                            </div>
+                            <span>42% Selesai</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card" onclick="goToMateri('ppkn')">
+                    <div class="course-image ppkn">🇮🇩</div>
+                    <div class="course-content">
+                        <h3>PPKN</h3>
+                        <p>Pancasila, UUD 1945, NKRI</p>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 48%"></div>
+                            </div>
+                            <span>48% Selesai</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card" onclick="goToMateri('seni-budaya')">
+                    <div class="course-image art">🎨</div>
+                    <div class="course-content">
+                        <h3>Seni Budaya</h3>
+                        <p>Seni Rupa, Musik, Tari</p>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 38%"></div>
+                            </div>
+                            <span>38% Selesai</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="quick-access-section">
+            <h2>Akses Cepat</h2>
+            <div class="quick-access-grid">
+                <div class="quick-card" onclick="window.location.href='materi.html'">
+                    <div class="quick-icon">📖</div>
+                    <h3>Materi</h3>
+                    <p>Akses semua materi pembelajaran</p>
+                </div>
+                <div class="quick-card" onclick="window.location.href='latihan.html'">
+                    <div class="quick-icon">✏️</div>
+                    <h3>Latihan Soal</h3>
+                    <p>Latihan dengan pembahasan</p>
+                </div>
+                <div class="quick-card" onclick="window.location.href='quiz.html'">
+                    <div class="quick-icon">🎯</div>
+                    <h3>Quiz</h3>
+                    <p>Uji pemahamanmu</p>
+                </div>
+                <div class="quick-card" onclick="window.location.href='video.html'">
+                    <div class="quick-icon">🎥</div>
+                    <h3>Video</h3>
+                    <p>Video pembelajaran</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="recent-section">
+            <h2>Materi Terbaru</h2>
+            <div class="recent-list">
+                <div class="recent-item" onclick="goToMateri('matematika')">
+                    <div class="recent-icon">📐</div>
+                    <div class="recent-info">
+                        <h4>Integral dan Turunan</h4>
+                        <p>Matematika • 2 jam yang lalu</p>
+                    </div>
+                    <div class="recent-action">→</div>
+                </div>
+                
+                <div class="recent-item" onclick="goToMateri('fisika')">
+                    <div class="recent-icon">⚛️</div>
+                    <div class="recent-info">
+                        <h4>Hukum Newton</h4>
+                        <p>Fisika • 1 hari yang lalu</p>
+                    </div>
+                    <div class="recent-action">→</div>
+                </div>
+                
+                <div class="recent-item" onclick="goToMateri('kimia')">
+                    <div class="recent-icon">🧪</div>
+                    <div class="recent-info">
+                        <h4>Reaksi Redoks</h4>
+                        <p>Kimia • 2 hari yang lalu</p>
+                    </div>
+                    <div class="recent-action">→</div>
+                </div>
+                
+                <div class="recent-item" onclick="goToMateri('bahasa-inggris')">
+                    <div class="recent-icon">🌐</div>
+                    <div class="recent-info">
+                        <h4>Present Tense</h4>
+                        <p>Bahasa Inggris • 3 hari yang lalu</p>
+                    </div>
+                    <div class="recent-action">→</div>
+                </div>
+                
+                <div class="recent-item" onclick="goToMateri('sejarah')">
+                    <div class="recent-icon">🏛️</div>
+                    <div class="recent-info">
+                        <h4>Proklamasi Kemerdekaan</h4>
+                        <p>Sejarah • 4 hari yang lalu</p>
+                    </div>
+                    <div class="recent-action">→</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="apps.js"></script>
+</body>
+</html>
+

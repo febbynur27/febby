@@ -1,0 +1,70 @@
+STRUKTUR FILE RUANG BELAJAR
+============================
+
+📁 Root Directory
+├── index.html              → Landing page (ENTRY POINT)
+├── login.html              → Halaman login user
+├── register.html           → Halaman registrasi user
+├── dashboard.html           → Dashboard pengguna
+├── materi.html              → Materi pembelajaran
+├── latihan.html             → Latihan soal
+├── quiz.html                → Quiz interaktif
+├── video.html               → Video pembelajaran
+├── absensi.html             → Absensi/daftar hadir
+├── tugas.html               → Tugas
+├── nilai.html               → Nilai
+├── style.css                → Stylesheet utama
+├── apps.js                  → JavaScript utama
+├── README.md                → Dokumentasi utama
+├── DEPLOYMENT.md            → Panduan deployment
+├── .gitignore               → Git ignore file
+└── 📁 admin/                → Folder admin panel
+    ├── login.html           → Login admin
+    └── index.html           → Dashboard admin
+
+CARA AKSES SETELAH DEPLOYMENT:
+==============================
+
+User:
+- Landing: https://[your-url]/
+- Login: https://[your-url]/login.html
+- Dashboard: https://[your-url]/dashboard.html
+
+Admin:
+- Login: https://[your-url]/admin/login.html
+- Dashboard: https://[your-url]/admin/index.html
+
+KREDENSIAL:
+===========
+Admin:
+- Username: admin
+- Password: admin123
+
+User:
+- Buat akun baru via register.html
+
+FITUR:
+======
+✅ Landing page sebagai entry point
+✅ Login & registrasi
+✅ Dashboard dengan navigasi lengkap
+✅ Materi pembelajaran lengkap
+✅ Latihan soal dengan validasi
+✅ Quiz dengan timer
+✅ Video YouTube (buka di tab baru)
+✅ Absensi
+✅ Tugas
+✅ Nilai
+✅ Admin panel dengan CRUD lengkap
+
+DEPLOYMENT:
+===========
+Website siap untuk:
+- GitHub Pages
+- Netlify
+- Vercel
+- Cloudflare Pages
+- Hosting statis lainnya
+
+Semua path menggunakan relatif, tidak ada dependensi backend.
+

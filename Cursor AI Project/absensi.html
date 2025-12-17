@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi - Ruang Belajar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="absensi-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Ruang Belajar</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="materi.html" class="nav-link">Materi</a>
+                <a href="latihan.html" class="nav-link">Latihan Soal</a>
+                <a href="quiz.html" class="nav-link">Quiz</a>
+                <a href="video.html" class="nav-link">Video</a>
+                <a href="absensi.html" class="nav-link active">Absensi</a>
+                <a href="tugas.html" class="nav-link">Tugas</a>
+                <a href="nilai.html" class="nav-link">Nilai</a>
+            </div>
+            <div class="nav-user">
+                <span id="userNameAbsensi">Pengguna</span>
+                <button class="btn-logout" onclick="logout()">Keluar</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="absensi-container">
+        <div class="absensi-header">
+            <h1>Daftar Hadir (Absensi)</h1>
+            <p>Isi kehadiran harian untuk mencatat aktivitas pembelajaran</p>
+        </div>
+        
+        <div class="absensi-form-section">
+            <div class="absensi-form-card">
+                <h2>Isi Absensi Hari Ini</h2>
+                <form id="absensiForm" class="absensi-form">
+                    <div class="form-group">
+                        <label for="absensiDate">Tanggal</label>
+                        <input type="date" id="absensiDate" name="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="absensiSubject">Mata Pelajaran</label>
+                        <select id="absensiSubject" name="subject" required>
+                            <option value="">Pilih Mata Pelajaran</option>
+                            <option value="matematika">Matematika</option>
+                            <option value="fisika">Fisika</option>
+                            <option value="kimia">Kimia</option>
+                            <option value="biologi">Biologi</option>
+                            <option value="bahasa-indonesia">Bahasa Indonesia</option>
+                            <option value="bahasa-inggris">Bahasa Inggris</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="absensiStatus">Status Kehadiran</label>
+                        <select id="absensiStatus" name="status" required>
+                            <option value="hadir">Hadir</option>
+                            <option value="izin">Izin</option>
+                            <option value="sakit">Sakit</option>
+                            <option value="alpha">Alpha</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="absensiNote">Keterangan (Opsional)</label>
+                        <textarea id="absensiNote" name="note" rows="3" placeholder="Tambahkan keterangan jika diperlukan"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Simpan Absensi</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="absensi-history-section">
+            <h2>Riwayat Absensi</h2>
+            <div class="absensi-filter">
+                <select id="filterSubject" onchange="filterAbsensi()">
+                    <option value="">Semua Mata Pelajaran</option>
+                    <option value="matematika">Matematika</option>
+                    <option value="fisika">Fisika</option>
+                    <option value="kimia">Kimia</option>
+                    <option value="biologi">Biologi</option>
+                    <option value="bahasa-indonesia">Bahasa Indonesia</option>
+                    <option value="bahasa-inggris">Bahasa Inggris</option>
+                </select>
+            </div>
+            
+            <div class="absensi-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Hadir</span>
+                    <span class="stat-value" id="totalHadir">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Izin</span>
+                    <span class="stat-value" id="totalIzin">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Sakit</span>
+                    <span class="stat-value" id="totalSakit">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Alpha</span>
+                    <span class="stat-value" id="totalAlpha">0</span>
+                </div>
+            </div>
+            
+            <div id="absensiList" class="absensi-list">
+                <!-- Absensi list will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="apps.js"></script>
+</body>
+</html>
+
+

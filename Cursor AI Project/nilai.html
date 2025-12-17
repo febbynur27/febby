@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nilai - Ruang Belajar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="nilai-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Ruang Belajar</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="materi.html" class="nav-link">Materi</a>
+                <a href="latihan.html" class="nav-link">Latihan Soal</a>
+                <a href="quiz.html" class="nav-link">Quiz</a>
+                <a href="video.html" class="nav-link">Video</a>
+                <a href="absensi.html" class="nav-link">Absensi</a>
+                <a href="tugas.html" class="nav-link">Tugas</a>
+                <a href="nilai.html" class="nav-link active">Nilai</a>
+            </div>
+            <div class="nav-user">
+                <span id="userNameNilai">Pengguna</span>
+                <button class="btn-logout" onclick="logout()">Keluar</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="nilai-container">
+        <div class="nilai-header">
+            <h1>Nilai</h1>
+            <p>Lihat nilai dan progress pembelajaran</p>
+        </div>
+        
+        <div class="nilai-summary">
+            <div class="summary-card">
+                <h3>Rata-rata Nilai</h3>
+                <div class="summary-value" id="rataRataNilai">0</div>
+            </div>
+            <div class="summary-card">
+                <h3>Total Tugas</h3>
+                <div class="summary-value" id="totalTugasNilai">0</div>
+            </div>
+            <div class="summary-card">
+                <h3>Total Quiz</h3>
+                <div class="summary-value" id="totalQuizNilai">0</div>
+            </div>
+            <div class="summary-card">
+                <h3>Nilai Tertinggi</h3>
+                <div class="summary-value" id="nilaiTertinggi">0</div>
+            </div>
+        </div>
+        
+        <div class="nilai-filter">
+            <select id="filterNilaiSubject" onchange="filterNilai()">
+                <option value="">Semua Mata Pelajaran</option>
+                <option value="matematika">Matematika</option>
+                <option value="fisika">Fisika</option>
+                <option value="kimia">Kimia</option>
+                <option value="biologi">Biologi</option>
+                <option value="bahasa-indonesia">Bahasa Indonesia</option>
+                <option value="bahasa-inggris">Bahasa Inggris</option>
+            </select>
+        </div>
+        
+        <div id="nilaiList" class="nilai-list">
+            <!-- Nilai list will be loaded here -->
+        </div>
+    </div>
+    
+    <script src="apps.js"></script>
+</body>
+</html>
+
+

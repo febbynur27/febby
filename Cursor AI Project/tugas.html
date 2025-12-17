@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas - Ruang Belajar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="tugas-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Ruang Belajar</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="materi.html" class="nav-link">Materi</a>
+                <a href="latihan.html" class="nav-link">Latihan Soal</a>
+                <a href="quiz.html" class="nav-link">Quiz</a>
+                <a href="video.html" class="nav-link">Video</a>
+                <a href="absensi.html" class="nav-link">Absensi</a>
+                <a href="tugas.html" class="nav-link active">Tugas</a>
+                <a href="nilai.html" class="nav-link">Nilai</a>
+            </div>
+            <div class="nav-user">
+                <span id="userNameTugas">Pengguna</span>
+                <button class="btn-logout" onclick="logout()">Keluar</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="tugas-container">
+        <div class="tugas-header">
+            <h1>Tugas</h1>
+            <p>Lihat dan kumpulkan tugas pembelajaran</p>
+        </div>
+        
+        <div class="tugas-filter">
+            <select id="filterTugasSubject" onchange="filterTugas()">
+                <option value="">Semua Mata Pelajaran</option>
+                <option value="matematika">Matematika</option>
+                <option value="fisika">Fisika</option>
+                <option value="kimia">Kimia</option>
+                <option value="biologi">Biologi</option>
+                <option value="bahasa-indonesia">Bahasa Indonesia</option>
+                <option value="bahasa-inggris">Bahasa Inggris</option>
+            </select>
+            <select id="filterTugasStatus" onchange="filterTugas()">
+                <option value="">Semua Status</option>
+                <option value="belum-dikumpulkan">Belum Dikumpulkan</option>
+                <option value="sudah-dikumpulkan">Sudah Dikumpulkan</option>
+                <option value="terlambat">Terlambat</option>
+            </select>
+        </div>
+        
+        <div id="tugasList" class="tugas-list">
+            <!-- Tugas list will be loaded here -->
+        </div>
+    </div>
+    
+    <!-- Modal untuk detail tugas -->
+    <div id="tugasModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeTugasModal()">&times;</span>
+            <h2 id="modalTugasTitle">Detail Tugas</h2>
+            <div id="modalTugasContent">
+                <!-- Content will be loaded here -->
+            </div>
+            <div id="modalTugasActions" class="modal-actions">
+                <!-- Actions will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="apps.js"></script>
+</body>
+</html>
+
+

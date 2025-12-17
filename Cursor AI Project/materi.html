@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Pembelajaran - Ruang Belajar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="materi-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Ruang Belajar</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="materi.html" class="nav-link active">Materi</a>
+                <a href="latihan.html" class="nav-link">Latihan Soal</a>
+                <a href="quiz.html" class="nav-link">Quiz</a>
+                <a href="video.html" class="nav-link">Video</a>
+                <a href="absensi.html" class="nav-link">Absensi</a>
+                <a href="tugas.html" class="nav-link">Tugas</a>
+                <a href="nilai.html" class="nav-link">Nilai</a>
+            </div>
+            <div class="nav-user">
+                <span id="userNameMateri">Pengguna</span>
+                <button class="btn-logout" onclick="logout()">Keluar</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="materi-container">
+        <div class="materi-header">
+            <button class="btn-back" onclick="goToDashboard()">← Kembali</button>
+            <h1 id="materiTitle">Materi Pembelajaran</h1>
+        </div>
+        
+        <div class="materi-content">
+            <div class="materi-sidebar">
+                <h3>Daftar Materi</h3>
+                <div class="materi-list" id="materiList">
+                    <!-- Materi akan dimuat secara dinamis berdasarkan mata pelajaran -->
+                </div>
+            </div>
+            
+            <div class="materi-main">
+                <div class="video-section">
+                    <div class="video-placeholder">
+                        <div class="video-icon">▶️</div>
+                        <p>Video Pembelajaran</p>
+                        <p class="video-subtitle">Klik play untuk memulai pembelajaran</p>
+                    </div>
+                </div>
+                
+                <div class="materi-details">
+                    <h2 id="currentMateriTitle">Aljabar Dasar</h2>
+                    <div class="materi-meta">
+                        <span class="meta-item">📚 Matematika</span>
+                        <span class="meta-item">⏱️ 30 menit</span>
+                        <span class="meta-item">👁️ 1,234 views</span>
+                    </div>
+                    
+                    <div class="materi-description">
+                        <h3>Deskripsi Materi</h3>
+                        <p id="materiDescription">
+                            Pelajari dasar-dasar aljabar termasuk operasi bilangan, persamaan linear, dan sistem persamaan. 
+                            Materi ini akan membantu kamu memahami konsep matematika yang fundamental.
+                        </p>
+                    </div>
+                    
+                    <div class="materi-content-text" id="materiContentText">
+                        <!-- Materi teks terstruktur akan dimuat di sini -->
+                    </div>
+                    
+                    <div class="materi-summary">
+                        <h3>Ringkasan Materi</h3>
+                        <div id="materiSummary">
+                            <!-- Ringkasan akan dimuat di sini -->
+                        </div>
+                    </div>
+                    
+                    <div class="materi-example">
+                        <h3>Contoh Soal dan Pembahasan</h3>
+                        <div id="materiExample">
+                            <!-- Contoh soal akan dimuat di sini -->
+                        </div>
+                    </div>
+                    
+                    <div class="materi-topics">
+                        <h3>Topik Pembelajaran</h3>
+                        <ul id="materiTopics">
+                            <li>Pengenalan Aljabar</li>
+                            <li>Operasi Bilangan</li>
+                            <li>Persamaan Linear</li>
+                            <li>Sistem Persamaan</li>
+                            <li>Latihan Soal</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="materi-actions">
+                        <button class="btn btn-primary" onclick="markComplete()">Tandai Selesai</button>
+                        <button class="btn btn-secondary" onclick="downloadMateri()">Download Materi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="apps.js"></script>
+</body>
+</html>
+

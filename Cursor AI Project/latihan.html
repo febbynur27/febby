@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal - Ruang Belajar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="latihan-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Ruang Belajar</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="materi.html" class="nav-link">Materi</a>
+                <a href="latihan.html" class="nav-link active">Latihan Soal</a>
+                <a href="quiz.html" class="nav-link">Quiz</a>
+                <a href="video.html" class="nav-link">Video</a>
+                <a href="absensi.html" class="nav-link">Absensi</a>
+                <a href="tugas.html" class="nav-link">Tugas</a>
+                <a href="nilai.html" class="nav-link">Nilai</a>
+            </div>
+            <div class="nav-user">
+                <span id="userNameLatihan">Pengguna</span>
+                <button class="btn-logout" onclick="logout()">Keluar</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="latihan-container">
+        <div class="latihan-header">
+            <h1>Latihan Soal</h1>
+            <p>Pilih mata pelajaran untuk mulai latihan</p>
+        </div>
+        
+        <div class="subject-selector">
+            <select id="subjectSelect" onchange="loadLatihan()">
+                <option value="">Pilih Mata Pelajaran</option>
+                <option value="matematika">Matematika</option>
+                <option value="fisika">Fisika</option>
+                <option value="kimia">Kimia</option>
+                <option value="biologi">Biologi</option>
+                <option value="bahasa-indonesia">Bahasa Indonesia</option>
+                <option value="bahasa-inggris">Bahasa Inggris</option>
+            </select>
+        </div>
+        
+        <div id="latihanContent" class="latihan-content" style="display: none;">
+            <div class="latihan-info">
+                <h2 id="latihanTitle">Latihan Soal</h2>
+                <div class="latihan-stats">
+                    <span id="currentQuestion">1</span> / <span id="totalQuestions">5</span>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-box">
+                    <h3 id="questionText">Pertanyaan akan muncul di sini</h3>
+                </div>
+                
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be loaded here -->
+                </div>
+                
+                <div class="latihan-actions">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" style="display: none;">Sebelumnya</button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya</button>
+                    <button class="btn btn-success" id="submitBtn" onclick="submitLatihan()" style="display: none;">Selesai</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="resultContainer" class="result-container" style="display: none;">
+            <div class="result-box">
+                <h2>Hasil Latihan</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="scoreValue">0</span>
+                        <span class="score-label">%</span>
+                    </div>
+                </div>
+                <p class="score-text">Kamu menjawab <span id="correctAnswers">0</span> dari <span id="totalAnswers">0</span> soal dengan benar</p>
+                
+                <div class="result-details" id="resultDetails">
+                    <!-- Result details will be shown here -->
+                </div>
+                
+                <div class="result-actions">
+                    <button class="btn btn-primary" onclick="resetLatihan()">Latihan Lagi</button>
+                    <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'">Kembali ke Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="apps.js"></script>
+</body>
+</html>
+

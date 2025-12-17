@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Ruang Belajar</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="admin-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>🔧 Admin Panel</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">Dashboard</a>
+                <a href="#" onclick="showAdminSection('materi')" class="nav-link">Materi</a>
+                <a href="#" onclick="showAdminSection('soal')" class="nav-link">Soal</a>
+                <a href="#" onclick="showAdminSection('quiz')" class="nav-link">Quiz</a>
+                <a href="#" onclick="showAdminSection('video')" class="nav-link">Video</a>
+                <a href="#" onclick="showAdminSection('tugas')" class="nav-link">Tugas</a>
+                <a href="#" onclick="showAdminSection('absensi')" class="nav-link">Absensi</a>
+                <a href="#" onclick="showAdminSection('nilai')" class="nav-link">Nilai</a>
+            </div>
+            <div class="nav-user">
+                <span>Admin</span>
+                <button class="btn-logout" onclick="adminLogout()">Keluar</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>Dashboard Admin</h1>
+            <p>Kelola konten dan data pembelajaran</p>
+        </div>
+        
+        <!-- Admin Stats -->
+        <div class="admin-stats">
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon">📚</div>
+                <div class="admin-stat-info">
+                    <h3 id="statMateri">0</h3>
+                    <p>Total Materi</p>
+                </div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon">✏️</div>
+                <div class="admin-stat-info">
+                    <h3 id="statSoal">0</h3>
+                    <p>Total Soal</p>
+                </div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon">🎯</div>
+                <div class="admin-stat-info">
+                    <h3 id="statQuiz">0</h3>
+                    <p>Total Quiz</p>
+                </div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon">🎥</div>
+                <div class="admin-stat-info">
+                    <h3 id="statVideo">0</h3>
+                    <p>Total Video</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Content Sections -->
+        <div id="adminContent">
+            <!-- Materi Management -->
+            <div id="adminMateri" class="admin-section" style="display: none;">
+                <div class="admin-section-header">
+                    <h2>Kelola Materi</h2>
+                    <button class="btn btn-primary" onclick="openMateriModal('add')">+ Tambah Materi</button>
+                </div>
+                <div id="materiListAdmin" class="admin-list">
+                    <!-- Materi list will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Soal Management -->
+            <div id="adminSoal" class="admin-section" style="display: none;">
+                <div class="admin-section-header">
+                    <h2>Kelola Soal</h2>
+                    <button class="btn btn-primary" onclick="openSoalModal('add')">+ Tambah Soal</button>
+                </div>
+                <div id="soalListAdmin" class="admin-list">
+                    <!-- Soal list will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Quiz Management -->
+            <div id="adminQuiz" class="admin-section" style="display: none;">
+                <div class="admin-section-header">
+                    <h2>Kelola Quiz</h2>
+                    <button class="btn btn-primary" onclick="openQuizModal('add')">+ Tambah Quiz</button>
+                </div>
+                <div id="quizListAdmin" class="admin-list">
+                    <!-- Quiz list will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Video Management -->
+            <div id="adminVideo" class="admin-section" style="display: none;">
+                <div class="admin-section-header">
+                    <h2>Kelola Video</h2>
+                    <button class="btn btn-primary" onclick="openVideoModal('add')">+ Tambah Video</button>
+                </div>
+                <div id="videoListAdmin" class="admin-list">
+                    <!-- Video list will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Tugas Management -->
+            <div id="adminTugas" class="admin-section" style="display: none;">
+                <div class="admin-section-header">
+                    <h2>Kelola Tugas</h2>
+                    <button class="btn btn-primary" onclick="openTugasAdminModal('add')">+ Tambah Tugas</button>
+                </div>
+                <div id="tugasListAdmin" class="admin-list">
+                    <!-- Tugas list will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Absensi Management -->
+            <div id="adminAbsensi" class="admin-section" style="display: none;">
+                <div class="admin-section-header">
+                    <h2>Kelola Absensi</h2>
+                </div>
+                <div id="absensiListAdmin" class="admin-list">
+                    <!-- Absensi list will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Nilai Management -->
+            <div id="adminNilai" class="admin-section" style="display: none;">
+                <div class="admin-section-header">
+                    <h2>Kelola Nilai</h2>
+                    <button class="btn btn-primary" onclick="openNilaiModal('add')">+ Tambah Nilai</button>
+                </div>
+                <div id="nilaiListAdmin" class="admin-list">
+                    <!-- Nilai list will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for CRUD operations -->
+    <div id="adminModal" class="modal" style="display: none;">
+        <div class="modal-content admin-modal-content">
+            <span class="close-modal" onclick="closeAdminModal()">&times;</span>
+            <div id="adminModalContent">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="../apps.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Ruang Belajar</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="login-page">
+    <div class="container">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Admin Panel</h1>
+                <p>Ruang Belajar - Sistem Administrasi</p>
+            </div>
+            
+            <form id="adminLoginForm" class="login-form">
+                <div class="form-group">
+                    <label for="adminUsername">Username Admin</label>
+                    <input type="text" id="adminUsername" name="username" placeholder="Masukkan username admin" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" name="password" placeholder="Masukkan password admin" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Masuk sebagai Admin</button>
+                
+                <div class="form-footer">
+                    <p>Bukan admin? <a href="../index.html" class="register-link">Kembali ke halaman utama</a></p>
+                </div>
+            </form>
+        </div>
+        
+        <div class="login-image">
+            <div class="image-content">
+                <h2>Panel Administrasi</h2>
+                <p>Kelola konten pembelajaran dengan mudah</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../apps.js"></script>
+</body>
+</html>
+

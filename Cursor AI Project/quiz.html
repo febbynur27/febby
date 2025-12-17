@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Ruang Belajar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="quiz-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Ruang Belajar</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="materi.html" class="nav-link">Materi</a>
+                <a href="latihan.html" class="nav-link">Latihan Soal</a>
+                <a href="quiz.html" class="nav-link active">Quiz</a>
+                <a href="video.html" class="nav-link">Video</a>
+                <a href="absensi.html" class="nav-link">Absensi</a>
+                <a href="tugas.html" class="nav-link">Tugas</a>
+                <a href="nilai.html" class="nav-link">Nilai</a>
+            </div>
+            <div class="nav-user">
+                <span id="userNameQuiz">Pengguna</span>
+                <button class="btn-logout" onclick="logout()">Keluar</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="quiz-container">
+        <div id="quizStart" class="quiz-start">
+            <h1>Quiz Interaktif</h1>
+            <p>Uji pemahamanmu dengan quiz yang dilengkapi timer</p>
+            
+            <div class="quiz-selector">
+                <label>Pilih Mata Pelajaran:</label>
+                <select id="quizSubjectSelect">
+                    <option value="">Pilih Mata Pelajaran</option>
+                    <option value="matematika">Matematika</option>
+                    <option value="fisika">Fisika</option>
+                    <option value="kimia">Kimia</option>
+                    <option value="biologi">Biologi</option>
+                    <option value="bahasa-indonesia">Bahasa Indonesia</option>
+                    <option value="bahasa-inggris">Bahasa Inggris</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-primary btn-large" onclick="startQuiz()">Mulai Quiz</button>
+        </div>
+        
+        <div id="quizContent" class="quiz-content" style="display: none;">
+            <div class="quiz-header">
+                <div class="quiz-timer">
+                    <span class="timer-icon">⏱️</span>
+                    <span id="timerDisplay">10:00</span>
+                </div>
+                <div class="quiz-progress">
+                    <span id="quizCurrent">1</span> / <span id="quizTotal">10</span>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-box">
+                    <h3 id="quizQuestionText">Pertanyaan akan muncul di sini</h3>
+                </div>
+                
+                <div class="options-container" id="quizOptionsContainer">
+                    <!-- Options will be loaded here -->
+                </div>
+                
+                <div class="quiz-actions">
+                    <button class="btn btn-primary" id="quizNextBtn" onclick="nextQuizQuestion()">Selanjutnya</button>
+                    <button class="btn btn-success" id="quizSubmitBtn" onclick="submitQuiz()" style="display: none;">Selesai</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="quizResult" class="quiz-result" style="display: none;">
+            <div class="result-box">
+                <h2>Hasil Quiz</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="quizScoreValue">0</span>
+                        <span class="score-label">%</span>
+                    </div>
+                </div>
+                
+                <div class="evaluation-box">
+                    <h3 id="evaluationTitle">Evaluasi</h3>
+                    <p id="evaluationText">Evaluasi hasil quiz akan muncul di sini</p>
+                </div>
+                
+                <div class="result-details" id="quizResultDetails">
+                    <!-- Result details will be shown here -->
+                </div>
+                
+                <div class="result-actions">
+                    <button class="btn btn-primary" onclick="resetQuiz()">Quiz Lagi</button>
+                    <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'">Kembali ke Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="apps.js"></script>
+</body>
+</html>
+
